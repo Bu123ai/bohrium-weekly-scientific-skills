@@ -24,4 +24,3 @@ Install one Skill directory at `/skills/weekly-skill`. Read its `SKILL.md`, then
 ## Scope
 
 The renderers convert verified, case-specific specifications to editable SVG or PPTX. They do not discover scientific facts or calculate inferential statistics. PDF/PNG export and visual inspection depend on tools available in the execution environment.
-

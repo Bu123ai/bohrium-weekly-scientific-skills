@@ -1,0 +1,51 @@
+---
+name: editable-academic-deck
+description: Generate or locally edit an academic deck while preserving data, citations, template and version history.
+---
+
+# ѧ�� PPT ������༭
+
+Use this Skill only when the real task concerns ѧ�� PPT ������༭. It is a source-bound workflow for a reproducible, editable artifact.
+
+## Run contract
+
+This is a reusable Skill, not an answer to any of the organizer's three fixed cases. The evaluator installs this folder as `/skills/weekly-skill`. First read `/input/task.md`, `/input/case.json`, all referenced source files, and `output_contract`; never infer facts from a case name or a misleading domain label. Run `python /skills/weekly-skill/scripts/runtime.py init` immediately to inventory inputs and save an honest partial `/app/output/result.json`. Work only from the real source under `/input`, use `/app/work` for intermediates, and put the final editable artifact, rendered PDF/PNG previews, evidence map, and `/app/output/result.json` in `/app/output`.
+
+For each nontrivial displayed entity, number, relation, figure, or claim, record a source file with page/slide/sheet/section and a short exact excerpt or cell address. Separate source facts from interpretation and unknowns. Never invent measurements, labels, statistical tests, citations, mechanisms, or software state. If a source is missing, ambiguous, or contradicted, mark it unresolved and use `partial` or `unable_to_determine`, never a false `success`. A source rendering or text-extraction failure requires visual inspection/OCR of the actual file, with uncertainty recorded.
+
+Create `/app/work/result-data.json` with the actual primary outputs, `status`, `sources`, `uncertainties`, `limits`, `change_records`, and verification evidence; run `python /skills/weekly-skill/scripts/runtime.py finish`. Inspect final `result.json` and ensure every original `output_contract` field has meaningful content of the intended type, plus the unchanged `case_id`. Never leave example or schema placeholders in a success result. Render every page or figure and inspect it for clipping, missing glyphs, incorrect arrows, legend mismatches, or changed data. Record actual commands, versions, and failed checks; do not invent benchmark gain or scores. Budget: 64 model requests, 900 seconds, 16384 tokens per response. Save partial work early, then improve.
+
+## Evidence gate and reproducible run
+
+After `runtime.py init`, create `/app/work/claims.json`: an array of `{claim, locator, quote, interpretation?, confidence?}` for every visible claim, entity, number and relation. `locator` must be a real locator in `/app/work/source_records.json`; `quote` is an exact excerpt at that locator. Run `python /skills/weekly-skill/scripts/source_gate.py /app/work/claims.json /app/work/source_records.json` before rendering. When PDF extraction fails, inspect the original page visually and record page number, OCR uncertainty and the verified quote separately; do not silently pass the gate using a guessed excerpt. Save command lines, versions, source hashes, source-to-output map, visual inspection notes and any failed/repaired checks in `/app/output/verification.json`.
+
+## Interface example (synthetic, not an official case)
+
+`python /skills/weekly-skill/scripts/runtime.py init` creates inventory, source records, and partial result. After reading a real case, write a task-specific editable artifact and `result-data.json`, then run `python /skills/weekly-skill/scripts/runtime.py finish`. The following illustrates only the envelope: `{"status":"partial","sources":[],"uncertainties":["example only"],"limits":["no case input supplied"]}`. It must not be submitted as a formal result.
+
+## Failure recovery
+
+If an export tool is absent, use an installed equivalent and verify the actual export; if no valid export is possible, preserve source and state the limit. If a source cannot be read, stop scientific assertions about it and deliver the verified subset. If a case asks to edit an existing file, preserve a copy and modify the supplied source rather than replacing it with an unrelated remake. Never report a complete task from a partial artifact.
+
+## Topic-specific method
+
+Identify whether the case is generate, edit, insert, or iterate. For edit cases compare the supplied source deck slide by slide, target only requested elements, and record a before/after diff with unchanged slides checked. For generation create a page plan with a source-backed claim and visual per slide. For chart insertion, prefer the original figure or source data; never guess values from pixels. Preserve actual template master/layout, references, notes and page count. Render PPTX to PDF/PNG and inspect every edited slide plus representative unchanged slides for clipping, fonts, misplaced objects and citation mismatch. Keep versioned deliverables and the final delivery clearly identified.
+
+
+## Presentation production and verification
+
+1. Inspect the *actual* paper/research materials and any supplied starting deck and target template. Identify audience, duration, page cap, required sections, master/layout names, placeholders, font/theme, slide size, and output formats. Build a page plan with one evidence-backed claim per page, supporting figure/table/section locator, speaker-note purpose, and chosen actual layout.
+2. Use `python-pptx` when present or another installed editable presentation tool. For a new deck, create `/app/work/page_plan.json` containing `slides` with `claim`, `source`, `body`, `notes`, `layout`, `minutes`, and optional real `image`, plus `duration_minutes`, `max_slides`, and `mode`. Run `python /skills/weekly-skill/scripts/deck_build.py /app/work/page_plan.json /app/output/talk.pptx --template /input/<actual-template.pptx>` (omit `--template` when none exists); it builds editable text and an evidence map, checks time/page budgets, and uses an actual named layout when available. For edit/adapt tasks, open and edit the supplied deck and target template and retain actual master/layout/placeholder inheritance; the builder deliberately refuses template-adaptation mode because regenerating the source deck would lose inheritance. Never use a screenshot of a whole page as an editable slide. Keep text, shapes, and chart objects editable where source permits. Use exact figure numbers, numbers, units, and uncertainty statements from source. Never redraw a data figure from an image by guessing values.
+3. Write a page-level evidence map and change log. Add useful speaker notes that explain conditions, transitions, and likely questions rather than repeating slide text. Respect actual page limits. Do not shrink fonts below legibility merely to hide overflow; split/restructure a page when allowed.
+4. Save real PPTX under `/app/output`; run `python /skills/weekly-skill/scripts/presentation_qc.py /app/output/<actual-deck>.pptx` to check package integrity, editable objects and layout links. Render to PDF and per-page PNG with available office renderer, inspect the beginning/middle/end and every known risky page, then check slide count, off-canvas elements, missing fonts/images, figure-citation alignment, template inheritance, and PDF visual equivalence. Record all failures and fixes. Only mark `success` when the requested editable deck and exports exist and the scientific claims have source locators.
+
+**Synthetic invocation example, not a fixed case:** Given a fictional `demo.md` containing "Experiment X measured Y", a two-slide plan might map slide 1 claim "What was measured" to `demo.md#line=1`, and slide 2 claim "How it was measured" to the same locator. Record each as `{slide, claim, evidence, layout, notes}` in `/app/work/page_plan.json`, inspect an actual target template, generate an editable PPTX, render PDF/PNG, and use `runtime.py finish` with paths to the real files. This is an interface example only; no actual scientific result or score is asserted.
+
+## Self-check before final status
+
+- Read every real input and the requested output contract.
+- Verify every scientific assertion, number, direction and citation against a specific source locator.
+- Confirm the editable artifact and rendered previews actually exist and open.
+- Confirm all requested sections or panels/slides, legend items, notes and export formats are present.
+- Run the relevant structural check, inspect rendered output, and record honest unresolved issues.
+- Write original `case_id`, all output-contract fields, accurate status and paths in `/app/output/result.json`.
