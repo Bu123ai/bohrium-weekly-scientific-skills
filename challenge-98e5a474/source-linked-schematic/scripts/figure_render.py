@@ -86,6 +86,8 @@ def render(spec: dict, output: Path) -> dict:
         end = (x2 - ux * 70, y2 - uy * 29)
         relation = str(edge['type']).lower()
         direction = edge.get('direction', 'unknown')
+        if direction == 'reverse':
+            start, end = end, start
         attrs = {'id': 'edge-' + safe_id(edge['id']), 'x1': f'{start[0]:.1f}', 'y1': f'{start[1]:.1f}',
                  'x2': f'{end[0]:.1f}', 'y2': f'{end[1]:.1f}', 'data-source': str(edge.get('source', ''))}
         if direction in ('unknown', 'undirected') or relation in ('association', 'binding'):
@@ -94,9 +96,15 @@ def render(spec: dict, output: Path) -> dict:
             attrs['marker-end'] = 'url(#inhibit)'
         else:
             attrs['marker-end'] = 'url(#arrow)'
-        if direction == 'bidirectional':
-            attrs['marker-start'] = 'url(#arrow)'
-        tag(edge_layer, 'line', attrs)
+        if direction == 'bidirectional' and 'marker-end' in attrs:
+            attrs['marker-start'] = attrs['marker-end']
+        if edge['from'] == edge['to']:
+            for key in ('x1', 'y1', 'x2', 'y2'):
+                del attrs[key]
+            attrs['d'] = f'M {x1-32} {y1-29} C {x1-88} {y1-95}, {x1+88} {y1-95}, {x1+32} {y1-29}'
+            tag(edge_layer, 'path', attrs)
+        else:
+            tag(edge_layer, 'line', attrs)
         if edge.get('label'):
             tag(edge_layer, 'text', {'x': f'{(x1+x2)/2:.1f}', 'y': f'{(y1+y2)/2-9:.1f}',
                                       'font-size': '13', 'text-anchor': 'middle', 'fill': '#334155',

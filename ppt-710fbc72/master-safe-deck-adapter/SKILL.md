@@ -3,9 +3,9 @@ name: master-safe-deck-adapter
 description: Adapt an existing scientific deck to an actual target master without changing scientific content.
 ---
 
-# ѧ�� PPT ģ�����ʽ����
+# 学术 PPT 模板与格式适配
 
-Use this Skill only when the real task concerns ѧ�� PPT ģ�����ʽ����. It is a source-bound workflow for a reproducible, editable artifact.
+Use this Skill only when the real task concerns 学术 PPT 模板与格式适配. It is a source-bound workflow for a reproducible, editable artifact.
 
 ## Run contract
 
@@ -29,7 +29,7 @@ If an export tool is absent, use an installed equivalent and verify the actual e
 
 ## Topic-specific method
 
-Inspect source deck and target template masters, layouts, placeholder types, slide size, theme fonts/colors and footers before editing. Preserve source-slide content and order unless task requests changes. Match each source slide to a real target layout; use inherited placeholders and record source slide �� target slide/layout mapping. Reflow oversized text and charts without unrequested scientific changes or distorted aspect ratios. Apply theme consistently to every slide, including appendix and hidden slides; test master inheritance rather than simulated colors. Compare every slide's text, numbers, units, figure references and images to source after migration. Render PPTX/PDF/PNG and record per-slide geometry/font issues and fixes.
+Inspect source deck and target template masters, layouts, placeholder types, slide size, theme fonts/colors and footers before editing. Preserve source-slide content and order unless task requests changes. Match each source slide to a real target layout; use inherited placeholders and record source slide → target slide/layout mapping. Reflow oversized text and charts without unrequested scientific changes or distorted aspect ratios. Apply theme consistently to every slide, including appendix and hidden slides; test master inheritance rather than simulated colors. Compare every slide's text, numbers, units, figure references and images to source after migration. Render PPTX/PDF/PNG and record per-slide geometry/font issues and fixes.
 
 
 ## Presentation production and verification
@@ -49,3 +49,11 @@ Inspect source deck and target template masters, layouts, placeholder types, sli
 - Confirm all requested sections or panels/slides, legend items, notes and export formats are present.
 - Run the relevant structural check, inspect rendered output, and record honest unresolved issues.
 - Write original `case_id`, all output-contract fields, accurate status and paths in `/app/output/result.json`.
+
+## Production commands and acceptance checks
+
+Use `python /skills/weekly-skill/scripts/export_artifacts.py <editable.svg-or-pptx> /app/output --dpi <requested-dpi>` when PyMuPDF and the required renderer are present. The command produces real PDF and PNG previews and reports the page dimensions, DPI, and source hash. Prefer Inkscape for SVG features that MuPDF does not reproduce correctly. Verify each SVG/PPTX against the exported preview; fix missing markers, glyphs, image clipping, or missing pages before accepting the export. Use the local resource inventory to select another renderer if required.
+
+For generation, read actual master/layout names and choose them in the plan. Use body_placeholder and picture_placeholder only after confirming the target index and visual fit. For source-preserving text edits or same-size template migration, run `python /skills/weekly-skill/scripts/deck_edit.py <source.pptx> /app/work/edit.json /app/output/revised.pptx [--template <target.pptx>]`. The plan accepts `layouts` (one exact, unique target layout name per source slide) and `text_edits` (each has slide, shape_id, before, after, source). Requires python-pptx and Pillow. For incompatible placeholder types or sizes, use controlled reflow and verify retained scientific objects and evidence before claiming success.
+
+After relinking a source slide to the actual target master, verify inherited geometry, theme fonts and footer/chrome in every slide. Compare source and target slide text, charts, and notes. Preserve explicit source overrides when the edit calls for them.

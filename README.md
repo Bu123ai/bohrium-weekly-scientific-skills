@@ -7,15 +7,15 @@ Each directory contains the exact text resources used in its submission. Officia
 
 | Challenge | Skill | Public work |
 |---|---|---|
-| `challenge-1bd90d8a` | `source-value-chart` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/challenge-1bd90d8a/source-value-chart) |
-| `challenge-20870c35` | `audience-evidence-talk` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/challenge-20870c35/audience-evidence-talk) |
-| `challenge-83d4f050` | `evidence-pathway` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/challenge-83d4f050/evidence-pathway) |
-| `challenge-9034312d` | `apparatus-route` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/challenge-9034312d/apparatus-route) |
-| `challenge-98e5a474` | `source-linked-schematic` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/challenge-98e5a474/source-linked-schematic) |
-| `graphical-abstract-7030fff2` | `evidence-graphical-abstract` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/graphical-abstract-7030fff2/evidence-graphical-abstract) |
-| `ppt-6ad93034` | `editable-academic-deck` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/ppt-6ad93034/editable-academic-deck) |
-| `ppt-710fbc72` | `master-safe-deck-adapter` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/ppt-710fbc72/master-safe-deck-adapter) |
-| `ppt-c7b80f0d` | `paper-to-evidence-deck` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/ppt-c7b80f0d/paper-to-evidence-deck) |
+| `challenge-1bd90d8a` | `source-value-chart` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/challenge-1bd90d8a/source-value-chart) |
+| `challenge-20870c35` | `audience-evidence-talk` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/challenge-20870c35/audience-evidence-talk) |
+| `challenge-83d4f050` | `evidence-pathway` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/challenge-83d4f050/evidence-pathway) |
+| `challenge-9034312d` | `apparatus-route` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/challenge-9034312d/apparatus-route) |
+| `challenge-98e5a474` | `source-linked-schematic` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/challenge-98e5a474/source-linked-schematic) |
+| `graphical-abstract-7030fff2` | `evidence-graphical-abstract` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/graphical-abstract-7030fff2/evidence-graphical-abstract) |
+| `ppt-6ad93034` | `editable-academic-deck` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/ppt-6ad93034/editable-academic-deck) |
+| `ppt-710fbc72` | `master-safe-deck-adapter` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/ppt-710fbc72/master-safe-deck-adapter) |
+| `ppt-c7b80f0d` | `paper-to-evidence-deck` | [Open](https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/ppt-c7b80f0d/paper-to-evidence-deck) |
 
 ## Use
 

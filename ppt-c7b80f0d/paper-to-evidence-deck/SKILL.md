@@ -3,9 +3,9 @@ name: paper-to-evidence-deck
 description: Convert a real paper into an editable, source-mapped academic talk using the supplied template and constraints.
 ---
 
-# ����תѧ�� PPT
+# 论文转学术 PPT
 
-Use this Skill only when the real task concerns ����תѧ�� PPT. It is a source-bound workflow for a reproducible, editable artifact.
+Use this Skill only when the real task concerns 论文转学术 PPT. It is a source-bound workflow for a reproducible, editable artifact.
 
 ## Run contract
 
@@ -29,7 +29,7 @@ If an export tool is absent, use an installed equivalent and verify the actual e
 
 ## Topic-specific method
 
-Read the complete actual paper, including figure captions and limitations, before choosing the narrative. Map question �� method �� key evidence �� interpretation �� limit into a timed slide outline for the given audience. Each slide has one defensible claim and a locator to paper page/figure/table/section. Preserve exact figure IDs, units, conditions and uncertainty. Include opening, necessary method, result, discussion/limits and closing as the page budget allows. Speaker notes explain transitions, evidence and caveats. Use actual template layouts and render every slide; never paste paper paragraphs or substitute unrelated illustrative charts.
+Read the complete actual paper, including figure captions and limitations, before choosing the narrative. Map question → method → key evidence → interpretation → limit into a timed slide outline for the given audience. Each slide has one defensible claim and a locator to paper page/figure/table/section. Preserve exact figure IDs, units, conditions and uncertainty. Include opening, necessary method, result, discussion/limits and closing as the page budget allows. Speaker notes explain transitions, evidence and caveats. Use actual template layouts and render every slide; never paste paper paragraphs or substitute unrelated illustrative charts.
 
 
 ## Presentation production and verification
@@ -49,3 +49,11 @@ Read the complete actual paper, including figure captions and limitations, befor
 - Confirm all requested sections or panels/slides, legend items, notes and export formats are present.
 - Run the relevant structural check, inspect rendered output, and record honest unresolved issues.
 - Write original `case_id`, all output-contract fields, accurate status and paths in `/app/output/result.json`.
+
+## Production commands and acceptance checks
+
+Use `python /skills/weekly-skill/scripts/export_artifacts.py <editable.svg-or-pptx> /app/output --dpi <requested-dpi>` when PyMuPDF and the required renderer are present. The command produces real PDF and PNG previews and reports the page dimensions, DPI, and source hash. Prefer Inkscape for SVG features that MuPDF does not reproduce correctly. Verify each SVG/PPTX against the exported preview; fix missing markers, glyphs, image clipping, or missing pages before accepting the export. Use the local resource inventory to select another renderer if required.
+
+For generation, read actual master/layout names and choose them in the plan. Use body_placeholder and picture_placeholder only after confirming the target index and visual fit. For source-preserving text edits or same-size template migration, run `python /skills/weekly-skill/scripts/deck_edit.py <source.pptx> /app/work/edit.json /app/output/revised.pptx [--template <target.pptx>]`. The plan accepts `layouts` (one exact, unique target layout name per source slide) and `text_edits` (each has slide, shape_id, before, after, source). Requires python-pptx and Pillow. For incompatible placeholder types or sizes, use controlled reflow and verify retained scientific objects and evidence before claiming success.
+
+Build a figure register with source page, figure label, panel and caption. On each result slide place the original panel with its relevant comparator, unit and sample context. Explain the study limitation in the associated notes and closing slide.

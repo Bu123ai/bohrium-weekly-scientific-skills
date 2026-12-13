@@ -3,9 +3,9 @@ name: source-value-chart
 description: Produce editable research charts whose plotted values and legends can be traced to input data.
 ---
 
-# ��������ͼ��������༭
+# 科研数据图表生成与编辑
 
-Use this Skill only when the real task concerns ��������ͼ��������༭. It is a source-bound workflow for a reproducible, editable artifact.
+Use this Skill only when the real task concerns 科研数据图表生成与编辑. It is a source-bound workflow for a reproducible, editable artifact.
 
 ## Run contract
 
@@ -49,3 +49,11 @@ Prioritize a bijective source-row/column to plotted-series mapping. Inspect orig
 - Confirm all requested sections or panels/slides, legend items, notes and export formats are present.
 - Run the relevant structural check, inspect rendered output, and record honest unresolved issues.
 - Write original `case_id`, all output-contract fields, accurate status and paths in `/app/output/result.json`.
+
+## Production commands and acceptance checks
+
+Use `python /skills/weekly-skill/scripts/export_artifacts.py <editable.svg-or-pptx> /app/output --dpi <requested-dpi>` when PyMuPDF and the required renderer are present. The command produces real PDF and PNG previews and reports the page dimensions, DPI, and source hash. Prefer Inkscape for SVG features that MuPDF does not reproduce correctly. Verify each SVG/PPTX against the exported preview; fix missing markers, glyphs, image clipping, or missing pages before accepting the export. Use the local resource inventory to select another renderer if required.
+
+For a targeted edit to a supplied SVG (lxml available), run `python /skills/weekly-skill/scripts/svg_edit.py <original.svg> /app/work/changes.json /app/output/revised.svg`. Each change requires id, before, after, source and an optional attribute. Select existing stable IDs and save the command output as the change log. Compare the unchanged layers visually after exporting. Editing source values also requires updating the original data/specification and rerunning its renderer.
+
+For grouped bar, line and scatter generation use `python /skills/weekly-skill/scripts/chart_publish.py <actual.csv|tsv|xlsx> /app/work/plot.json /app/output`. It uses matplotlib and openpyxl (for XLSX). A synthetic spec with headers Group and Value is `{"kind":"bar","x_column":"Group","x_label":"Group","y_label":"Value (a.u.)","series":[{"label":"Measurement","y_column":"Value"}]}`. Add sheet for XLSX and error_column plus error_meaning per series if supplied. SVG glyph IDs resolve to exact cells in chart-map.json, and the same run exports PDF and PNG. Apply the original chart edits to the supplied editable artifact when requested. For other requested geometries use the appropriate plotting tool and reproduce the same cell mapping. Preserve supplied uncertainty, symbols and missing observations.

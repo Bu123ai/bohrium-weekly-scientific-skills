@@ -3,9 +3,9 @@ name: source-linked-schematic
 description: Turn research text, a sketch or structural description into a source-linked editable scientific schematic.
 ---
 
-# ����ʾ��ͼ������༭
+# 科研示意图生成与编辑
 
-Use this Skill only when the real task concerns ����ʾ��ͼ������༭. It is a source-bound workflow for a reproducible, editable artifact.
+Use this Skill only when the real task concerns 科研示意图生成与编辑. It is a source-bound workflow for a reproducible, editable artifact.
 
 ## Run contract
 
@@ -35,7 +35,7 @@ Focus on entity and relation accuracy. Extract an entity table and typed edge ta
 ## Figure production and verification
 
 1. Build `/app/work/figure_spec.json` from *actual* source material: canvas/target format; stable IDs for every entity and edge; displayed labels; relation type and direction; group/compartment; legend item; visual encoding; and source locator. Reject entries without evidence unless explicitly marked inferred/unknown. Check all numbers and units against the exact input row or passage.
-2. Render a layered, text-editable SVG with named `<g>` groups and stable IDs. A source diagram must retain editable labels and paths; a one-piece raster image does not meet the editable-source requirement. Use `python /skills/weekly-skill/scripts/figure_qc.py /app/work/figure_spec.json` to check IDs, dangling edges, references, and legend coverage. For node/edge diagrams, run `python /skills/weekly-skill/scripts/figure_render.py /app/work/figure_spec.json /app/output/figure.svg`; this draws compartments, typed arrows, nodes and legend as editable SVG. For numeric CSV charts, construct `/app/work/chart_mapping.json` with real `source`, `x_column`, `x_label`, `y_label`, `unit`, and `series` entries with `column`/`label`; run `python /skills/weekly-skill/scripts/chart_render.py /app/work/chart_mapping.json /input/<actual.csv> /app/output/chart.svg`. Both renderers require actual source-grounded input and must be visually audited; use another plotting method when requested chart geometry or error bars cannot be expressed by the helper.
+2. Render a layered, text-editable SVG with named `<g>` groups and stable IDs. A source diagram must retain editable labels and paths; a one-piece raster image does not meet the editable-source requirement. Use `python /skills/weekly-skill/scripts/figure_qc.py /app/work/figure_spec.json` to check IDs, dangling edges, references, and legend coverage. For node/edge diagrams, run `python /skills/weekly-skill/scripts/figure_render.py /app/work/figure_spec.json /app/output/figure.svg`; this draws compartments, typed arrows, nodes and legend as editable SVG. Inspect the result against the source and use a custom vector layout if the helper cannot represent the case.
 3. Export the SVG to the requested PDF/PNG using an installed SVG renderer (Inkscape, CairoSVG, or `rsvg-convert`), with the requested size/resolution. Inspect actual rendered files, not just exit codes. Recheck arrows, entity placement, small-text legibility, line crossings, color/shape mappings, units, and glyph coverage. Record renderer and version.
 4. Deliver the SVG, the actual requested exports, `figure_spec.json` or an equivalent element/edge source map, and a QC report under `/app/output`. In `result.json`, point to existing paths. Missing export or unresolved science means `partial` with limits.
 
@@ -49,3 +49,11 @@ Focus on entity and relation accuracy. Extract an entity table and typed edge ta
 - Confirm all requested sections or panels/slides, legend items, notes and export formats are present.
 - Run the relevant structural check, inspect rendered output, and record honest unresolved issues.
 - Write original `case_id`, all output-contract fields, accurate status and paths in `/app/output/result.json`.
+
+## Production commands and acceptance checks
+
+Use `python /skills/weekly-skill/scripts/export_artifacts.py <editable.svg-or-pptx> /app/output --dpi <requested-dpi>` when PyMuPDF and the required renderer are present. The command produces real PDF and PNG previews and reports the page dimensions, DPI, and source hash. Prefer Inkscape for SVG features that MuPDF does not reproduce correctly. Verify each SVG/PPTX against the exported preview; fix missing markers, glyphs, image clipping, or missing pages before accepting the export. Use the local resource inventory to select another renderer if required.
+
+For a targeted edit to a supplied SVG (lxml available), run `python /skills/weekly-skill/scripts/svg_edit.py <original.svg> /app/work/changes.json /app/output/revised.svg`. Each change requires id, before, after, source and an optional attribute. Select existing stable IDs and save the command output as the change log. Compare the unchanged layers visually after exporting. Editing source values also requires updating the original data/specification and rerunning its renderer.
+
+For a supplied editable diagram, duplicate it, patch the specified object IDs, and compare the before/after object tree. Preserve containment, relative hierarchy, and all untouched edges. For a new layout, align related objects in panels and review every crossing at intended print size.

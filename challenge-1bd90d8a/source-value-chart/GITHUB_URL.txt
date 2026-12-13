@@ -1,2 +1,2 @@
-https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/main/challenge-1bd90d8a/source-value-chart
+https://github.com/Bu123ai/bohrium-weekly-scientific-skills/tree/round3/challenge-1bd90d8a/source-value-chart
 SKILL.md

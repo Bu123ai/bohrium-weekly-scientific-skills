@@ -3,9 +3,9 @@ name: editable-academic-deck
 description: Generate or locally edit an academic deck while preserving data, citations, template and version history.
 ---
 
-# ѧ�� PPT ������༭
+# 学术 PPT 生成与编辑
 
-Use this Skill only when the real task concerns ѧ�� PPT ������༭. It is a source-bound workflow for a reproducible, editable artifact.
+Use this Skill only when the real task concerns 学术 PPT 生成与编辑. It is a source-bound workflow for a reproducible, editable artifact.
 
 ## Run contract
 
@@ -49,3 +49,11 @@ Identify whether the case is generate, edit, insert, or iterate. For edit cases 
 - Confirm all requested sections or panels/slides, legend items, notes and export formats are present.
 - Run the relevant structural check, inspect rendered output, and record honest unresolved issues.
 - Write original `case_id`, all output-contract fields, accurate status and paths in `/app/output/result.json`.
+
+## Production commands and acceptance checks
+
+Use `python /skills/weekly-skill/scripts/export_artifacts.py <editable.svg-or-pptx> /app/output --dpi <requested-dpi>` when PyMuPDF and the required renderer are present. The command produces real PDF and PNG previews and reports the page dimensions, DPI, and source hash. Prefer Inkscape for SVG features that MuPDF does not reproduce correctly. Verify each SVG/PPTX against the exported preview; fix missing markers, glyphs, image clipping, or missing pages before accepting the export. Use the local resource inventory to select another renderer if required.
+
+For generation, read actual master/layout names and choose them in the plan. Use body_placeholder and picture_placeholder only after confirming the target index and visual fit. For source-preserving text edits or same-size template migration, run `python /skills/weekly-skill/scripts/deck_edit.py <source.pptx> /app/work/edit.json /app/output/revised.pptx [--template <target.pptx>]`. The plan accepts `layouts` (one exact, unique target layout name per source slide) and `text_edits` (each has slide, shape_id, before, after, source). Requires python-pptx and Pillow. For incompatible placeholder types or sizes, use controlled reflow and verify retained scientific objects and evidence before claiming success.
+
+Before local edits capture shape IDs, editable charts, notes and masters by slide. After editing identify exactly which requested shapes changed and compare all untouched slides, including exported page images.

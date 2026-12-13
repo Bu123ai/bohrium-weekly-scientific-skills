@@ -3,9 +3,9 @@ name: audience-evidence-talk
 description: Plan and produce a research talk matched to audience, duration and evidence, with Q&A preparation.
 ---
 
-# ѧ���㱨������֯
+# 学术汇报内容组织
 
-Use this Skill only when the real task concerns ѧ���㱨������֯. It is a source-bound workflow for a reproducible, editable artifact.
+Use this Skill only when the real task concerns 学术汇报内容组织. It is a source-bound workflow for a reproducible, editable artifact.
 
 ## Run contract
 
@@ -49,3 +49,11 @@ Define explicit talk objective, audience prior knowledge, duration, slide count 
 - Confirm all requested sections or panels/slides, legend items, notes and export formats are present.
 - Run the relevant structural check, inspect rendered output, and record honest unresolved issues.
 - Write original `case_id`, all output-contract fields, accurate status and paths in `/app/output/result.json`.
+
+## Production commands and acceptance checks
+
+Use `python /skills/weekly-skill/scripts/export_artifacts.py <editable.svg-or-pptx> /app/output --dpi <requested-dpi>` when PyMuPDF and the required renderer are present. The command produces real PDF and PNG previews and reports the page dimensions, DPI, and source hash. Prefer Inkscape for SVG features that MuPDF does not reproduce correctly. Verify each SVG/PPTX against the exported preview; fix missing markers, glyphs, image clipping, or missing pages before accepting the export. Use the local resource inventory to select another renderer if required.
+
+For generation, read actual master/layout names and choose them in the plan. Use body_placeholder and picture_placeholder only after confirming the target index and visual fit. For source-preserving text edits or same-size template migration, run `python /skills/weekly-skill/scripts/deck_edit.py <source.pptx> /app/work/edit.json /app/output/revised.pptx [--template <target.pptx>]`. The plan accepts `layouts` (one exact, unique target layout name per source slide) and `text_edits` (each has slide, shape_id, before, after, source). Requires python-pptx and Pillow. For incompatible placeholder types or sizes, use controlled reflow and verify retained scientific objects and evidence before claiming success.
+
+For each slide give a seconds budget, the single takeaway, a spoken transition and a question the audience might ask. Add answers with evidence locators and distinguish main talk time from backup pages.
